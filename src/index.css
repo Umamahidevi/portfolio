@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Visible keyboard focus for accessibility (mouse clicks stay clean) */
+  :focus-visible {
+    outline: 2px solid #1B1A18;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-container px-5 sm:px-8; }
+  .eyebrow {
+    @apply flex items-center gap-2 text-sm font-medium tracking-wide text-ink;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-6 bg-ink;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-black hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-ink/25 bg-white px-5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink;
+  }
+  .card {
+    @apply rounded-2xl bg-card border border-line/70 transition-all duration-300;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #EFEAE1; }
+::-webkit-scrollbar-thumb { background: #cdc6b8; border-radius: 6px; }
